@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pu: #A78BFA;
+  --color-sky: #38BDF8;
+  --color-navy: #0B0A1A;
+}
+
+:root { color-scheme: dark; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+body { background: #0B0A1A; color: #fff; margin: 0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+.grad { background: linear-gradient(90deg, #A78BFA, #38BDF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gbtn { background: linear-gradient(90deg, #A78BFA, #38BDF8); color: #0B0A1A; font-weight: 600; }
+.card { background: rgba(255,255,255,.05); border: 1px solid rgba(167,139,250,.2); border-radius: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .25s, border-color .25s; }
+.card:hover { transform: translateY(-6px); border-color: #38BDF8; }
+.btn { transition: transform .2s, opacity .2s; }
+.btn:hover { transform: translateY(-2px); opacity: .92; }
+
+.rv { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+.rv.in { opacity: 1; transform: none; }
+.view { animation: fade .45s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.flt { animation: flt 5s ease-in-out infinite; }
+@keyframes flt { 50% { transform: translateY(-12px); } }
+.cur::after { content: '|'; margin-left: 2px; animation: bl 1s steps(1) infinite; }
+@keyframes bl { 50% { opacity: 0; } }
+nav a.act { color: #A78BFA; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
